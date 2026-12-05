@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Housing Affordability Predictor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f8;
+            color: #243044;
+            margin: 0;
+            padding: 32px 16px;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: auto;
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #183153;
+        }
+
+        .description {
+            color: #64748b;
+            line-height: 1.5;
+            margin-bottom: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        button {
+            margin-top: 24px;
+            width: 100%;
+            padding: 13px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .result {
+            margin-top: 24px;
+            padding: 20px;
+            background: #eff6ff;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result h2 {
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .prediction {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 14px;
+            background: #fef2f2;
+            color: #b91c1c;
+            border-radius: 6px;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>US Housing Affordability Predictor</h1>
+
+        <p class="description">
+            Enter geographic, demographic, and housing characteristics
+            to estimate the percentage of households spending 30% or less
+            of their income on housing.
+        </p>
+
+        <form id="prediction-form">
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="Month">Month (M/D/YYYY)</label>
+                    <input id="Month" type="date" value="2026-07-01" required>
+                </div>
+
+                <div class="field">
+                    <label for="State">State</label>
+                    <select id="State" required disabled>
+                        <option value="">Loading states...</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="City">City</label>
+                    <select id="City" required disabled>
+                        <option value="">Select a state first</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="Metro">Metro</label>
+                    <select id="Metro" required disabled>
+                        <option value="">Select a city first</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="OwnerPercent">Owner Percent</label>
+                    <input id="OwnerPercent" type="number" min="0" max="100"
+                           step="any" value="62.28" required>
+                </div>
+
+                <div class="field">
+                    <label for="MedianHomeLengthofResidence">Median Home Length of Residence</label>
+                    <input id="MedianHomeLengthofResidence" type="number"
+                           min="0" step="any" value="11" required>
+                </div>
+
+                <div class="field">
+                    <label for="AvgNumberofChildren">Average Number of Children</label>
+                    <input id="AvgNumberofChildren" type="number"
+                           min="0" step="any" value="0.57" required>
+                </div>
+
+                <div class="field">
+                    <label for="AvgHouseholdSize">Average Household Size</label>
+                    <input id="AvgHouseholdSize" type="number"
+                           min="0.01" step="any" value="2.37" required>
+                </div>
+
+                <div class="field">
+                    <label for="AvgGenerationsinHousehold">Average Generations in Household</label>
+                    <input id="AvgGenerationsinHousehold" type="number"
+                           min="0.01" step="any" value="1.53" required>
+                </div>
+
+                <div class="field">
+                    <label for="YoungAdultinHouseholdPercent">Young Adult Household Percent</label>
+                    <input id="YoungAdultinHouseholdPercent" type="number"
+                           min="0" max="100" step="any" value="7.57" required>
+                </div>
+
+                <div class="field">
+                    <label for="SeniorAdultinHouseholdPercent">Senior Adult Household Percent</label>
+                    <input id="SeniorAdultinHouseholdPercent" type="number"
+                           min="0" max="100" step="any" value="13.49" required>
+                </div>
+
+            </div>
+
+            <button type="submit" id="predict-button">
+                Predict Affordability
+            </button>
+        </form>
+
+        <div id="error" class="error"></div>
+
+        <section id="result" class="result">
+            <h2>Prediction Result</h2>
+            <div id="prediction" class="prediction"></div>
+            <p>
+                Estimated percentage of households spending 30% or less
+                of income on housing.
+            </p>
+            <p id="raw-prediction"></p>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("prediction-form");
+
+        const stateSelect = document.getElementById("State");
+        const citySelect = document.getElementById("City");
+        const metroSelect = document.getElementById("Metro");
+
+        const resultBox = document.getElementById("result");
+        const errorBox = document.getElementById("error");
+        const predictButton = document.getElementById("predict-button");
+
+        let geographyRecords = [];
+
+        function populateDropdown(select, values, placeholder) {
+            select.innerHTML = "";
+
+            const defaultOption = document.createElement("option");
+            defaultOption.value = "";
+            defaultOption.textContent = placeholder;
+            select.appendChild(defaultOption);
+
+            values.forEach((value) => {
+                const option = document.createElement("option");
+                option.value = value;
+                option.textContent = value;
+                select.appendChild(option);
+            });
+
+            select.disabled = values.length === 0;
+        }
+
+        async function loadGeography() {
+            try {
+                const response = await fetch("/geography");
+
+                if (!response.ok) {
+                    throw new Error("Could not load geographic data.");
+                }
+
+                geographyRecords = await response.json();
+
+                const states = [
+                    ...new Set(geographyRecords.map(item => item.State))
+                ].sort();
+
+                populateDropdown(stateSelect, states, "Select a state");
+            } catch (error) {
+                errorBox.textContent = error.message;
+                errorBox.style.display = "block";
+            }
+        }
+
+        stateSelect.addEventListener("change", () => {
+            const selectedState = stateSelect.value;
+
+            const cities = [
+                ...new Set(
+                    geographyRecords
+                        .filter(item => item.State === selectedState)
+                        .map(item => item.City)
+                )
+            ].sort();
+
+            populateDropdown(citySelect, cities, "Select a city");
+
+            populateDropdown(metroSelect, [], "Select a city first");
+        });
+
+        citySelect.addEventListener("change", () => {
+            const selectedState = stateSelect.value;
+            const selectedCity = citySelect.value;
+
+            const metros = [
+                ...new Set(
+                    geographyRecords
+                        .filter(item =>
+                            item.State === selectedState &&
+                            item.City === selectedCity
+                        )
+                        .map(item => item.Metro)
+                )
+            ].sort();
+
+            populateDropdown(metroSelect, metros, "Select a metro");
+        });
+
+        loadGeography();
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            resultBox.style.display = "none";
+            errorBox.style.display = "none";
+            predictButton.disabled = true;
+            predictButton.textContent = "Predicting...";
+
+            const fields = [
+                "Month",
+                "State",
+                "City",
+                "Metro",
+                "OwnerPercent",
+                "MedianHomeLengthofResidence",
+                "AvgNumberofChildren",
+                "AvgHouseholdSize",
+                "AvgGenerationsinHousehold",
+                "YoungAdultinHouseholdPercent",
+                "SeniorAdultinHouseholdPercent"
+            ];
+
+            const data = {};
+
+            fields.forEach((field) => {
+                const input = document.getElementById(field);
+
+                if (input.type === "number") {
+                    data[field] = Number(input.value);
+                } else if (field === "Month") {
+                    const [year, month, day] = input.value.split("-");
+                    data[field] = `${Number(month)}/${Number(day)}/${year}`;
+                } else {
+                    data[field] = input.value.trim();
+                }
+            });
+
+            try {
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const responseData = await response.json();
+
+                if (!response.ok) {
+                    const detail = responseData.detail;
+
+                    throw new Error(
+                        typeof detail === "string"
+                            ? detail
+                            : JSON.stringify(detail)
+                    );
+                }
+
+                document.getElementById("prediction").textContent =
+                    responseData.predicted_affordability_percentage + "%";
+
+                document.getElementById("raw-prediction").textContent =
+                    "Raw model prediction: " +
+                    responseData.raw_prediction + "%";
+
+                resultBox.style.display = "block";
+
+            } catch (error) {
+                errorBox.textContent = error.message;
+                errorBox.style.display = "block";
+
+            } finally {
+                predictButton.disabled = false;
+                predictButton.textContent = "Predict Affordability";
+            }
+        });
+    </script>
+</body>
+</html>

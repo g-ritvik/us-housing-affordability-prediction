@@ -8,3 +8,5 @@ notebook
 scikit-learn
 joblib
 rich==15.0.0
+fastapi==0.165.1
+uvicorn==0.55.0
