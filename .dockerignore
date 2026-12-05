@@ -1,0 +1,13 @@
+.git
+.vscode
+.conda
+__pycache__
+*.pyc
+.ipynb_checkpoints
+notebooks/
+data/
+reports/
+Report.html
+Report.md
+Report.pdf
+*.pptx

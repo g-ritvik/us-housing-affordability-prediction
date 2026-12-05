@@ -228,7 +228,7 @@ python -m src.models.train_model
 This script trains the finalized Ridge Regression model using the complete cleaned training dataset and saves the fitted preprocessing and model pipeline to:
 
 ```text
-artifacts/ridge_housing_affor`dability.joblib
+artifacts/ridge_housing_affordability.joblib
 ```
 
 The pre-trained model artifact (`artifacts/ridge_housing_affordability.joblib`) is included in this repository for direct loading and testing; running this command retrains and overwrites it locally.
@@ -248,10 +248,74 @@ The prediction script loads the saved model artifact and provides two prediction
 
 Generated prediction files are stored locally and are not distributed through the repository.
 
+## Docker Deployment
+
+The project includes a Docker image for running the trained Ridge Regression model in an isolated environment. The image contains the saved model artifact and the dependencies required for inference. Competition datasets are excluded from the image.
+
+### 13. Build the Docker Image
+
+Install and start [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+From the repository root, build the image:
+
+```powershell
+docker build -t housing-affordability:1.0 .
+```
+
+### 14. Run the Container
+
+Start the application in interactive mode:
+
+```powershell
+docker run --rm -it housing-affordability:1.0
+```
+
+The application provides two prediction options:
+
+- **Option 1 – Kaggle Test Predictions:** Requires the cleaned Kaggle test dataset to be mounted inside the container.
+- **Option 2 – Custom Prediction:** Accepts user-provided feature values and generates an affordability prediction without requiring the Kaggle dataset.
+
+### 15. Verify Custom Prediction
+
+To verify that the Docker container loads the saved model and performs inference:
+
+1. Start the container using the command in Step 14.
+2. Select **Option 2 – Custom Prediction**.
+3. Enter the requested geographic, demographic, and housing-related feature values.
+4. Confirm that the application displays the prediction result.
+
+A successful run displays a **Prediction Result** table containing the original prediction, final prediction, and whether clipping was applied.
+
+This test verifies that the container loads the saved model artifact, accepts custom inputs, and generates an affordability prediction without requiring the Kaggle dataset.
+
+### 16. Run Kaggle Test Predictions (Optional)
+
+The Kaggle datasets are intentionally excluded from the Docker image. To use Option 1:
+
+1. Obtain the competition data and generate the cleaned test dataset by following the earlier dataset acquisition and cleaning steps.
+2. From the repository root, run the container with the local data and reports directories mounted:
+
+```powershell
+docker run --rm -it `
+  -v "${PWD}/data:/app/data" `
+  -v "${PWD}/reports:/app/reports" `
+  housing-affordability:1.0
+```
+
+This makes the cleaned test dataset available inside the container and ensures generated predictions persist on the host computer.
+
+The prediction file is saved to:
+
+```text
+reports/test_predictions.csv
+```
+
+**Note:** Users must obtain the competition data independently through Kaggle and comply with the competition rules.
+
 ## Additional Notes
 
 - Run all Python module commands from the repository root.
-- Activate the `housing-afford` Conda environment before installing dependencies or executing scripts.
+- Activate the `housing-afford` Conda environment before running project Python commands locally. Docker execution uses the dependencies installed in the image.
 - Obtain the competition data directly from Kaggle after accepting its rules.
 - Raw competition data, cleaned datasets, and generated prediction files are not included in the repository.
 - Run the cleaning script to generate the cleaned datasets under `data/clean/`.
