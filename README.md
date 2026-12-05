@@ -30,7 +30,7 @@ us-housing-affordability-prediction/
 ├── Report.html
 ├── requirements.txt
 │
-├── artifacts/                  # Generated locally
+├── artifacts/                  
 │   └── ridge_housing_affordability.joblib
 │
 ├── data/
@@ -73,7 +73,7 @@ us-housing-affordability-prediction/
         └── display.py
 ```
 
-*The files shown under `data/raw/`, `data/clean/`, and `artifacts/` are generated or downloaded locally and are not distributed through the repository.*
+*The files shown under `data/raw/` and `data/clean/`, are generated or downloaded locally and are not distributed through the repository.*
 
 ## Setup Instructions
 
@@ -228,10 +228,10 @@ python -m src.models.train_model
 This script trains the finalized Ridge Regression model using the complete cleaned training dataset and saves the fitted preprocessing and model pipeline to:
 
 ```text
-artifacts/ridge_housing_affordability.joblib
+artifacts/ridge_housing_affor`dability.joblib
 ```
 
-The model artifact is generated locally and is not included in the repository.
+The pre-trained model artifact (`artifacts/ridge_housing_affordability.joblib`) is included in this repository for direct loading and testing; running this command retrains and overwrites it locally.
 
 ### 12. Generate Predictions
 
@@ -253,8 +253,8 @@ Generated prediction files are stored locally and are not distributed through th
 - Run all Python module commands from the repository root.
 - Activate the `housing-afford` Conda environment before installing dependencies or executing scripts.
 - Obtain the competition data directly from Kaggle after accepting its rules.
-- Raw competition data, cleaned datasets, generated predictions, and fitted model artifacts are not included in the repository.
+- Raw competition data, cleaned datasets, and generated prediction files are not included in the repository.
 - Run the cleaning script to generate the cleaned datasets under `data/clean/`.
-- The fitted model artifact is stored locally under `artifacts/`.
+- The fitted model artifact (`artifacts/ridge_housing_affordability.joblib`) is included in the repository for direct loading and inference (running `train_model` regenerates it locally).
 - Generated reports and figures are stored under `reports/`.
 - Never commit Kaggle API credentials, competition data, or other sensitive information.

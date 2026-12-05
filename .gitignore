@@ -1,8 +1,10 @@
-
-# Python cache files
+# Python cache and build artifacts
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+dist/
+build/
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
@@ -30,24 +32,18 @@ desktop.ini
 *.tmp
 *.bak
 
-# Kaggle competition data
+# Kaggle competition data and credentials
 data/raw/
 data/clean/
+kaggle.json
 
-# Generated model artifacts and predictions
-artifacts/
+# Generated predictions
 reports/test_predictions.csv
-
-# Kaggle credentials
-kaggle.json
-
-# Kaggle credentials
-kaggle.json
 
 # Local test and development outputs
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 
-# md
+# Local report markdown source
 /Report.md
