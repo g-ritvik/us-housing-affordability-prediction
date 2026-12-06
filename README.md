@@ -97,7 +97,15 @@ This project uses a Conda environment named `housing-afford` with Python 3.12.
 
 If Conda is not installed, install [Miniconda](https://docs.anaconda.com/miniconda/) or [Anaconda](https://www.anaconda.com/download).
 
-From the repository root, open Anaconda Prompt or a terminal with Conda initialized.
+**Windows users:** Open Anaconda Prompt or PowerShell with Conda initialized.
+
+**macOS users:** Open the Terminal application. Install Miniconda or Anaconda if needed, then initialize Conda for your shell if it has not already been initialized:
+
+```bash
+conda init
+```
+
+Restart Terminal after running this command.
 
 Create the environment:
 
@@ -150,7 +158,7 @@ The competition data is not included in this repository. Each user must download
 4. Generate a Kaggle API token from your account settings.
 5. From the repository root, run:
 
-```powershell
+```bash
 python -m src.data.data_download
 ```
 
@@ -186,7 +194,7 @@ This notebook investigates missing values, duplicate records, data inconsistenci
 
 From the repository root, run:
 
-```powershell
+```bash
 python -m src.data.clean_data
 ```
 
@@ -210,7 +218,7 @@ It evaluates model performance using grouped cross-validation to prevent ZIP-cod
 
 From the repository root, run:
 
-```powershell
+```bash
 python -m src.models.evaluate_models
 ```
 
@@ -228,7 +236,7 @@ reports/model_comparison.csv
 
 Run:
 
-```powershell
+```bash
 python -m src.models.train_model
 ```
 
@@ -244,7 +252,7 @@ The pre-trained model artifact is included in this repository for direct loading
 
 Run:
 
-```powershell
+```bash
 python -m src.models.predict_test
 ```
 
@@ -265,7 +273,7 @@ The application loads the saved model artifact and geographic lookup data at sta
 
 Activate the `housing-afford` environment and run the following command from the repository root:
 
-```powershell
+```bash
 uvicorn src.api.main:app --reload
 ```
 
@@ -317,7 +325,7 @@ Install and start [Docker Desktop](https://www.docker.com/products/docker-deskto
 
 From the repository root, build the image:
 
-```powershell
+```bash
 docker build -t housing-affordability-api .
 ```
 
@@ -325,7 +333,7 @@ docker build -t housing-affordability-api .
 
 Start the API container:
 
-```powershell
+```bash
 docker run --name housing-api -p 8000:8000 housing-affordability-api
 ```
 
@@ -343,17 +351,17 @@ To access the interactive API documentation:
 http://localhost:8000/docs
 ```
 
-If a local application is already using port 8000, stop it before starting the Docker container.
+**Stopping the container:** When running Docker in the foreground, press `Ctrl + C` in the same terminal to stop the container and return to the command prompt. This works on both Windows and macOS.
 
-To stop the running container, use:
+Alternatively, open another terminal and run:
 
-```powershell
+```bash
 docker stop housing-api
 ```
 
 To start the existing stopped container again:
 
-```powershell
+```bash
 docker start housing-api
 ```
 

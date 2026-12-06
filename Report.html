@@ -448,6 +448,7 @@ code {
 <ul>
 <li><a href="#91-recommendation">9.1 Recommendation</a></li>
 <li><a href="#92-limitations">9.2 Limitations</a></li>
+<li><a href="#93-feedback-implementation-and-revision-log">9.3 Feedback Implementation and Revision Log</a></li>
 </ul>
 </li>
 <li><a href="#10-references-and-appendices">References and Appendices</a>
@@ -1134,6 +1135,32 @@ python -m src.models.predict_test
 <p>The predictions must not be used to assess an individual household's eligibility for housing assistance, credit, housing access, or other services.</p>
 <h3 id="association-does-not-establish-causation">Association Does Not Establish Causation</h3>
 <p>The relationships identified through correlation and regression do not demonstrate that any particular demographic, economic, or housing characteristic causes changes in affordability. The model identifies predictive patterns within the available data, not causal relationships.</p>
+<h3 id="93-feedback-implementation-and-revision-log">9.3 Feedback Implementation and Revision Log</h3>
+<p>Feedback from the P1 and P2 reviews by Shyla Solis (November 24, 2026) guided the project's development and final improvements.</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Instructor Feedback Summary</th>
+<th>Revisions Implemented</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1 Submission</strong></td>
+<td>The proposal established a clear housing affordability research question, relevant stakeholders, a suitable dataset, a baseline modeling approach, and a geographic validation strategy.</td>
+<td>Expanded the proposed work into a complete workflow covering EDA, data preparation, model comparison, evaluation, stakeholder reporting, and deployment.</td>
+<td>Sections 2, 4–7; <code>notebooks/</code>; <code>src/</code></td>
+</tr>
+<tr>
+<td><strong>P2 Submission</strong></td>
+<td>The technical work, results, visuals, and presentation were well developed. The main improvement identified was including the trained model artifact for reproducible handoff.</td>
+<td>Added the serialized Ridge Regression pipeline, updated artifact-loading and retraining instructions, and extended the project with FastAPI and Docker deployment.</td>
+<td>Section 8; <code>README.md</code>; <code>artifacts/</code>; <code>src/models/</code>; <code>src/api/</code>; <code>Dockerfile</code></td>
+</tr>
+</tbody>
+</table>
 <h1 id="10-references-and-appendices">10. References and Appendices</h1>
 <h2 id="101-references">10.1 References</h2>
 <p>Clark, J. (2022, September 19). <em>Methodology: Zillow Observed Rent Index (ZORI).</em> Zillow Research. https://www.zillow.com/research/methodology-zori-repeat-rent-27092/</p>
